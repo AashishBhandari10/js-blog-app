@@ -9,11 +9,6 @@ A lightweight, single-file front‑end blog that runs locally in your browser. P
 - Export/Import posts as JSON
 - Minimal formatting: `*bold*` and `_italic_`
 
-## Quick Start
-1. **Download** the ZIP and extract it anywhere on your laptop.
-2. Open the folder and **double‑click `index.html`** to open it in your browser.
-3. Click **New Post** to start writing.
-
 > Tip: For the best experience, use a modern browser (Chrome, Edge, Firefox).
 
 ## Optional: Run a local server (VS Code Live Server)
