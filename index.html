@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Simple JS Blog</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1>Simple JS Blog</h1>
+    <div class="actions">
+      <input id="searchInput" class="input" placeholder="Search posts..." aria-label="Search posts"/>
+      <select id="tagFilter" class="select" aria-label="Filter by tag">
+        <option value="">All tags</option>
+      </select>
+      <button id="newPostBtn" class="btn primary">New Post</button>
+      <button id="exportBtn" class="btn">Export</button>
+      <label for="importFile" class="btn">Import</label>
+      <input id="importFile" type="file" accept="application/json" hidden />
+      <button id="themeToggle" class="btn">Theme</button>
+    </div>
+  </header>
+
+  <main>
+    <div id="emptyState" class="empty hidden">
+      <p>No posts yet. Create your first post!</p>
+      <button id="emptyNewBtn" class="btn primary">Create Post</button>
+    </div>
+    <ul id="postsList" class="posts"></ul>
+  </main>
+
+  <!-- Post Editor Modal -->
+  <dialog id="editorModal" class="modal">
+    <form method="dialog" class="modal-body" id="editorForm">
+      <div class="modal-header">
+        <h2 id="editorTitle">New Post</h2>
+        <button type="button" class="icon-btn" id="closeEditor" aria-label="Close">✕</button>
+      </div>
+      <div class="field">
+        <label>Title</label>
+        <input id="postTitle" class="input" required maxlength="120" />
+      </div>
+      <div class="field">
+        <label>Tags (comma separated)</label>
+        <input id="postTags" class="input" placeholder="e.g., javascript, tutorials" />
+      </div>
+      <div class="field">
+        <label>Content</label>
+        <textarea id="postContent" class="textarea" rows="10" placeholder="Write your post..." required></textarea>
+        <small>Tip: Use blank lines for paragraphs. Basic *bold* and _italic_ supported.</small>
+      </div>
+      <div class="modal-actions">
+        <button type="submit" class="btn primary" id="savePostBtn">Save</button>
+        <button type="button" class="btn danger" id="deletePostBtn" style="display:none">Delete</button>
+      </div>
+      <input type="hidden" id="postId"/>
+    </form>
+  </dialog>
+
+  <!-- Post Viewer Modal -->
+  <dialog id="viewerModal" class="modal">
+    <div class="modal-body">
+      <div class="modal-header">
+        <h2 id="viewTitle"></h2>
+        <button type="button" class="icon-btn" id="closeViewer" aria-label="Close">✕</button>
+      </div>
+      <div class="post-meta" id="viewMeta"></div>
+      <article id="viewContent" class="post-content"></article>
+      <div class="modal-actions">
+        <button id="editFromView" class="btn">Edit</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
